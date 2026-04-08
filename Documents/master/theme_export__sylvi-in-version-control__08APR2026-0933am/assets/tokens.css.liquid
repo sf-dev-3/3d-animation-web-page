@@ -1,0 +1,111 @@
+{%- comment -%}
+  THEME TOKEN DEFINITIONS
+  These CSS custom properties (variables) are injected from Shopify settings.
+  Used throughout the theme for consistent styling.
+  
+  Usage: color: var(--color-primary);
+  Fallback: color: var(--color-primary, #1c1d1d);
+{%- endcomment -%}
+
+:root {
+  {%- comment -%} SEMANTIC COLOR TOKENS {%- endcomment %}
+  --color-primary: {{ settings.color_button }};
+  --color-primary-text: {{ settings.color_button_text }};
+  --color-body-bg: {{ settings.color_body_bg }};
+  --color-body-text: {{ settings.color_body_text }};
+  --color-secondary: {{ settings.color_borders }};
+  --color-semantic-sale: {{ settings.color_sale_tag }};
+  --color-semantic-sale-text: {{ settings.color_sale_tag_text }};
+  --color-semantic-success: #22863a;
+  --color-semantic-warning: #ffb81c;
+  --color-semantic-error: #d73a49;
+  
+  {%- comment -%} SECTION-SPECIFIC COLORS {%- endcomment %}
+  --color-header-bg: {{ settings.color_header }};
+  --color-header-text: {{ settings.color_header_text }};
+  --color-footer-bg: {{ settings.color_footer }};
+  --color-footer-text: {{ settings.color_footer_text }};
+  --color-announcement-bg: {{ settings.color_announcement }};
+  --color-announcement-text: {{ settings.color_announcement_text }};
+  --color-drawer-bg: {{ settings.color_drawer_background }};
+  --color-drawer-text: {{ settings.color_drawer_text }};
+  --color-drawer-border: {{ settings.color_drawer_border }};
+  --color-drawer-button: {{ settings.color_drawer_button }};
+  --color-modal-overlay: {{ settings.color_modal_overlays }};
+  
+  {%- comment -%} TYPOGRAPHY TOKENS {%- endcomment %}
+  --font-heading: {{ settings.type_header_font_family }};
+  --font-body: {{ settings.type_base_font_family }};
+  --font-size-heading-base: {{ settings.type_header_base_size }}px;
+  --font-size-heading-lg: calc(var(--font-size-heading-base) * 1.35);
+  --font-size-heading-md: var(--font-size-heading-base);
+  --font-size-heading-sm: calc(var(--font-size-heading-base) * 0.85);
+  --font-size-body: {{ settings.type_base_size }}px;
+  --font-size-small: calc(var(--font-size-body) * 0.85);
+  --line-height-heading: {{ settings.type_header_line_height }};
+  --line-height-body: 1.6;
+  --letter-spacing-heading: {{ settings.type_header_spacing }}px;
+  --letter-spacing-body: 0;
+  --text-transform-heading: {%- if settings.type_header_accent_transform -%}uppercase{%- else -%}none{%- endif -%};
+  
+  {%- comment -%} SPACING SCALE {%- endcomment %}
+  --spacing-unit: 8px;
+  --spacing-xs: calc(var(--spacing-unit) * 0.25);
+  --spacing-sm: calc(var(--spacing-unit) * 0.5);
+  --spacing-md: calc(var(--spacing-unit) * 1);
+  --spacing-lg: calc(var(--spacing-unit) * 1.5);
+  --spacing-xl: calc(var(--spacing-unit) * 2);
+  --spacing-2xl: calc(var(--spacing-unit) * 3);
+  --spacing-3xl: calc(var(--spacing-unit) * 4);
+  --spacing-4xl: calc(var(--spacing-unit) * 6);
+  
+  {%- comment -%} COMPONENT TOKENS {%- endcomment %}
+  --border-radius-sm: 2px;
+  --border-radius-md: 4px;
+  --border-radius-lg: 8px;
+  --border-radius-full: 9999px;
+  --border-width-thin: 1px;
+  --border-width-medium: 2px;
+  --border-width-thick: 3px;
+  --icon-weight: {{ settings.icon_weight }};
+  
+  {%- comment -%} SHADOW TOKENS {%- endcomment %}
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04);
+  
+  {%- comment -%} TRANSITION/ANIMATION TOKENS {%- endcomment %}
+  --transition-fast: 150ms ease-in-out;
+  --transition-standard: 300ms ease-in-out;
+  --transition-slow: 500ms ease-in-out;
+  
+  {%- comment -%} Z-INDEX STACK {%- endcomment %}
+  --z-dropdown: 100;
+  --z-sticky: 100;
+  --z-fixed: 100;
+  --z-drawer: 1000;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+}
+
+{%- comment -%}
+RESPONSIVE BREAKPOINTS
+Use Shopify's standard breakpoints
+{%- endcomment -%}
+
+@media (max-width: 749px) {
+  :root {
+    --font-size-heading-base: calc({{ settings.type_header_base_size }}px * 0.85);
+    --font-size-body: calc({{ settings.type_base_size }}px * 0.95);
+  }
+}
+
+@media (min-width: 750px) {
+  :root {
+    /* Desktop sizes stay as is */
+  }
+}
